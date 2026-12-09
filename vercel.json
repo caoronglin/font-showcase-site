@@ -2,34 +2,20 @@
   "version": 2,
   "public": true,
   "name": "font-showcase-site",
-  "buildCommand": null,
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm install",
-  "framework": null,
+  "framework": "vite",
   "rewrites": [
-    {
-      "source": "/",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/about",
-      "destination": "/pages/about.html"
-    },
-    {
-      "source": "/font/:id",
-      "destination": "/pages/detail.html"
-    },
-    {
-      "source": "/api/asset/:path*",
-      "destination": "/api/asset"
-    }
+    { "source": "/api/asset/:path*", "destination": "/api/asset/[...path]" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
-      "source": "/api/asset/(.*)",
+      "source": "/api/(.*)",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Access-Control-Allow-Methods", "value": "GET, OPTIONS" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, POST, OPTIONS" },
         { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Accept" },
         { "key": "Access-Control-Max-Age", "value": "86400" }
       ]

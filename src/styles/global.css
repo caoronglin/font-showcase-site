@@ -1,0 +1,46 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media print {
+  .ant-layout-header,
+  .ant-layout-footer {
+    display: none !important;
+  }
+}
+
+/* Mobile Responsive Enhancements */
+html, body, #root {
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+@media (max-width: 680px) {
+  .ant-layout-header {
+    padding: 0 12px !important;
+    height: auto !important;
+    line-height: 44px !important;
+    flex-wrap: wrap !important;
+  }
+  .ant-layout-content {
+    padding: 12px !important;
+  }
+  .ant-card-body {
+    padding: 12px !important;
+  }
+  .ant-segmented {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .ant-drawer-content-wrapper {
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+}

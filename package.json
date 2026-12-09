@@ -1,31 +1,51 @@
 {
   "name": "font-showcase-site",
-  "version": "1.0.0",
-  "description": "A sophisticated font showcase website based on paged.js architecture",
+  "version": "2.0.0",
+  "description": "字境 v2.0 — 基于 Ant Design v6、Ant Design X、Ant Design Charts、AntV、Galacean Engine 与 Ant Motion 全栈重构的智能字体展示与排版工作台",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "generate-pdf": "node src/scripts/generate-pdf.js",
-    "optimize-images": "node src/scripts/optimize-images.js",
-    "prepare-fonts": "node src/scripts/prepare-fonts.js"
+    "lint:antd": "antd lint ./src --lang zh",
+    "doctor:antd": "antd doctor --lang zh",
+    "usage:antd": "antd usage ./src --lang zh",
+    "design:export": "antd design.md --lang zh > docs/ant-design-tokens.md",
+    "check:all": "npm run doctor:antd && npm run lint:antd && npm run usage:antd",
+    "import:font": "node scripts/import-font.mjs"
   },
   "dependencies": {
-    "pagedjs": "^0.4.3"
+    "@ant-design/charts": "^2.3.0",
+    "@ant-design/icons": "^6.0.0",
+    "@ant-design/x": "^2.0.0",
+    "@galacean/engine": "^1.4.0",
+    "antd": "^6.0.0",
+    "pagedjs": "^0.4.3",
+    "rc-tween-one": "^3.0.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "vite": "^5.0.0",
-    "puppeteer": "^21.0.0",
-    "sharp": "^0.33.0"
+    "@ant-design/cli": "latest",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   },
   "keywords": [
     "fonts",
     "typography",
-    "pagedjs",
-    "pdf",
-    "static-site"
+    "ant-design",
+    "ant-design-x",
+    "ant-design-charts",
+    "galacean",
+    "ant-motion",
+    "ant-design-cli",
+    "pagedjs"
   ],
-  "author": "Font Showcase Team",
   "license": "MIT"
 }
